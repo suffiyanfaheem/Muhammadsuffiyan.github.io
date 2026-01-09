@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Suffiyan | Portfolio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { 
+            scroll-behavior: smooth; 
+            /* Ensures section headers aren't hidden under the fixed nav */
+            scroll-padding-top: 5rem; 
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const Icon = ({ name, size = 20, className = "" }) => {
+            useEffect(() => {
+                if (window.lucide) window.lucide.createIcons();
+            }, []);
+            return <i data-lucide={name} style={{width: size, height: size}} className={className}></i>;
+        };
+
+        function Portfolio() {
+            const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+            const scrollToSection = (id) => {
+                const element = document.getElementById(id);
+                if (element) element.scrollIntoView({ behavior: 'smooth' });
+                setMobileMenuOpen(false);
+            };
+
+            return (
+                <div className="min-h-screen">
+                    {/* Navigation */}
+                    <nav className="fixed top-0 w-full z-50 glass-nav">
+                        <div className="max-w-6xl mx-auto px-6">
+                            <div className="flex justify-between items-center h-20">
+                                <div className="flex items-center space-x-3 group cursor-pointer">
+                                    <div className="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center shadow-indigo-200 shadow-lg group-hover:scale-110 transition">
+                                        <span className="text-white font-bold">MS</span>
+                                    </div>
+                                    <span className="text-lg font-bold tracking-tight text-slate-800">Muhammad Suffiyan</span>
+                                </div>
+                                
+                                <div className="hidden md:flex space-x-10">
+                                    {['about', 'education', 'experience', 'skills', 'contact'].map(item => (
+                                        <button key={item} onClick={() => scrollToSection(item)} 
+                                            class="text-sm font-semibold text-slate-600 hover:text-indigo-600 transition-colors capitalize">
+                                            {item}
+                                        </button>
+                                    ))}
+                                </div>
+
+                                <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="md:hidden text-slate-800">
+                                    <Icon name={mobileMenuOpen ? "x" : "menu"} />
+                                </button>
+                            </div>
+                        </div>
+                    </nav>
+
+                    {/* Hero Section */}
+                    <section className="pt-40 pb-24 px-6">
+                        <div className="max-w-6xl mx-auto">
+                            <div className="grid lg:grid-cols-2 gap-16 items-center">
+                                <div>
+                                    <div className="inline-flex items-center space-x-2 mb-6 px-3 py-1 bg-indigo-50 border border-indigo-100 text-indigo-700 rounded-full text-xs font-bold uppercase tracking-wider">
+                                        <span className="relative flex h-2 w-2">
+                                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                                            <span className="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
+                                        </span>
+                                        <span>Available for Hire</span>
+                                    </div>
+                                    <h1 className="text-6xl sm:text-7xl font-extrabold mb-8 tracking-tighter leading-[1.1]">
+                                        Turning vision into <span className="text-indigo-600">action.</span>
+                                    </h1>
+                                    <p className="text-xl text-slate-500 mb-10 leading-relaxed max-w-lg">
+                                        Student Leader and Problem Solver based in Karachi. Dedicated to excellence through communication and leadership.
+                                    </p>
+                                    <div className="flex flex-col sm:flex-row gap-4">
+                                        <button onClick={() => scrollToSection('contact')}
+                                            className="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-4 rounded-full font-bold transition shadow-xl shadow-indigo-100 flex items-center justify-center space-x-2">
+                                            <span>Let's Talk</span>
+                                            <Icon name="arrow-right" size={18} />
+                                        </button>
+                                        <button onClick={() => scrollToSection('about')}
+                                            className="bg-white border border-slate-200 hover:border-indigo-600 text-slate-700 px-8 py-4 rounded-full font-bold transition">
+                                            View Profile
+                                        </button>
+                                    </div>
+                                </div>
+                                <div className="relative">
+                                    {/* Shaper, high-quality professional image */}
+                                    <div className="aspect-square rounded-3xl overflow-hidden shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-500 border-8 border-white">
+                                        <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&q=80&w=800" 
+                                             alt="Professional Background" 
+                                             className="w-full h-full object-cover" />
+                                    </div>
+                                    <div className="absolute -z-10 -bottom-6 -left-6 w-full h-full bg-indigo-100 rounded-3xl"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* About Section */}
+                    <section id="about" className="py-24 px-6 bg-white">
+                        <div className="max-w-4xl mx-auto">
+                            <h2 className="text-sm font-bold text-indigo-600 uppercase tracking-[0.2em] mb-4">Background</h2>
+                            <h3 className="text-4xl font-bold mb-8 tracking-tight">Crafting leadership through experience.</h3>
+                            <p className="text-xl text-slate-600 leading-relaxed italic border-l-4 border-indigo-600 pl-8">
+                                "I'm an 18-year-old student with strong communication and problem-solving skills. I enjoy handling challenges calmly and thrive in collaborative environments."
+                            </p>
+                        </div>
+                    </section>
+
+                    {/* Experience Cards */}
+                    <section id="experience" className="py-24 px-6">
+                        <div className="max-w-6xl mx-auto">
+                            <div className="mb-16">
+                                <h2 className="text-sm font-bold text-indigo-600 uppercase tracking-[0.2em] mb-4">Portfolio</h2>
+                                <h3 className="text-4xl font-bold tracking-tight">Experience & Involvement</h3>
+                            </div>
+                            <div className="grid md:grid-cols-2 gap-8">
+                                <Card icon="briefcase" title="Call Center Agent" company="Ibex" tag="3 Months"
+                                    text="Developed professional communication skills and handled customer inquiries in a fast-paced environment." />
+                                <Card icon="users" title="President (Head Boy)" company="Cedar College" tag="Leadership"
+                                    text="Managed the student council, handled high-pressure decisions, and effectively coordinated large teams." />
+                                <Card icon="graduation-cap" title="Peer Tutor" company="Cedar College" tag="2025"
+                                    text="Assisted junior students in mastering complex concepts, improving overall department performance." />
+                                <Card icon="globe" title="Logistics Intern" company="LUMS" tag="Event Mgmt"
+                                    text="Hands-on experience in high-level event coordination at Pakistan’s premier university." />
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Skills: Compact & Sharp */}
+                    <section id="skills" className="py-24 px-6 bg-slate-900 text-white">
+                        <div className="max-w-6xl mx-auto text-center">
+                            <h2 className="text-sm font-bold text-indigo-400 uppercase tracking-[0.2em] mb-12">Core Competencies</h2>
+                            <div className="flex flex-wrap justify-center gap-4">
+                                {['Leadership', 'Team Management', 'Public Speaking', 'Problem Solving', 'Adaptability', 'Logistics', 'Tutoring', 'English Fluency'].map(skill => (
+                                    <span key={skill} className="px-6 py-3 bg-slate-800 border border-slate-700 rounded-full text-sm font-semibold hover:border-indigo-500 transition cursor-default">
+                                        {skill}
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Contact Section */}
+                    <section id="contact" className="py-24 px-6">
+                        <div className="max-w-6xl mx-auto bg-indigo-600 rounded-[3rem] p-12 lg:p-20 text-center text-white shadow-2xl shadow-indigo-200">
+                            <h2 className="text-4xl lg:text-6xl font-bold mb-6 tracking-tighter">Ready to start a project?</h2>
+                            <p className="text-indigo-100 text-xl mb-12 max-w-xl mx-auto">Let’s connect and see how my skills can contribute to your goals.</p>
+                            <div className="flex flex-col md:flex-row justify-center items-center gap-8">
+                                <a href="mailto:suffiyanfaheem@gmail.com" className="flex items-center space-x-3 text-xl font-bold hover:text-indigo-200 transition">
+                                    <Icon name="mail" size={24} />
+                                    <span>suffiyanfaheem@gmail.com</span>
+                                </a>
+                                <a href="tel:+923152892444" className="flex items-center space-x-3 text-xl font-bold hover:text-indigo-200 transition">
+                                    <Icon name="phone" size={24} />
+                                    <span>+92 315 2892444</span>
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <footer className="py-12 px-6 text-center text-slate-400 text-sm font-medium">
+                        © 2025 Muhammad Suffiyan • Built with Excellence
+                    </footer>
+                </div>
+            );
+        }
+
+        const Card = ({ icon, title, company, tag, text }) => (
+            <div className="bg-white p-8 rounded-3xl border border-slate-100 hover:border-indigo-100 hover:shadow-xl hover:shadow-indigo-50/50 transition-all duration-300">
+                <div className="flex justify-between items-start mb-6">
+                    <div className="w-12 h-12 bg-slate-50 rounded-xl flex items-center justify-center text-indigo-600">
+                        <Icon name={icon} />
+                    </div>
+                    <span className="text-[10px] font-black uppercase tracking-widest bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full">{tag}</span>
+                </div>
+                <h4 className="text-xl font-bold text-slate-900 mb-1">{title}</h4>
+                <p className="text-indigo-600 font-semibold text-sm mb-4">{company}</p>
+                <p className="text-slate-500 leading-relaxed text-sm">{text}</p>
+            </div>
+        );
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<Portfolio />);
+    </script>
+</body>
+</html>
